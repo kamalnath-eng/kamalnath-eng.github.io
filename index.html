@@ -1,40 +1,31 @@
 <!DOCTYPE html>
+
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Kamal Nath | Research & Software Engineering</title>
-
-<meta name="description"
-content="Kamal Nath is an independent researcher and software
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Kamal Nath | Research &amp; Software Engineering</title>
+<meta content="Kamal Nath is an independent researcher and software
 engineering professional specializing in AI, machine learning,
-enterprise architecture, and intelligent IT service management.">
-
-<meta name="author" content="Kamal Nath">
-
-<meta name="keywords"
-content="Kamal Nath, Artificial Intelligence, Machine Learning,
+enterprise architecture, and intelligent IT service management." name="description"/>
+<meta content="Kamal Nath" name="author"/>
+<meta content="Kamal Nath, Artificial Intelligence, Machine Learning,
 IEEE Access, Enterprise Architecture, Software Engineering,
-Intelligent Incident Routing, IT Service Management">
-
-<meta property="og:type" content="website">
-<meta property="og:title"
-content="Kamal Nath | Research & Software Engineering">
-
-<meta property="og:description"
-content="Independent Researcher and Software Engineering Professional">
-
+Intelligent Incident Routing, IT Service Management" name="keywords"/>
+<meta content="website" property="og:type"/>
+<meta content="Kamal Nath | Research &amp; Software Engineering" property="og:title"/>
+<meta content="Independent Researcher and Software Engineering Professional" property="og:description"/>
 <style>
 
 :root {
   --navy: #14263d;
   --blue: #146ba3;
   --teal: #088b85;
-  --background: #f5f8fc;
+  --background: #f4f7fb;
   --text: #344457;
   --border: #dce5ee;
+  --muted: #60748a;
+  --surface-shadow: 0 8px 24px rgba(20, 38, 61, 0.06);
 }
 
 * {
@@ -53,10 +44,12 @@ body {
   color: var(--text);
   background: white;
   line-height: 1.7;
+  font-size: 16px;
 }
 
 a {
   color: var(--blue);
+  text-underline-offset: 3px;
 }
 
 a:focus-visible {
@@ -86,26 +79,29 @@ header {
 }
 
 .nav-container {
-  max-width: 1150px;
+  max-width: 1200px;
   margin: auto;
-  padding: 17px 25px;
+  padding: 14px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: 24px;
 }
 
 .brand {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 750;
   color: var(--navy);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 9px;
 }
 
 nav a {
@@ -113,37 +109,51 @@ nav a {
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
+  padding: 7px 8px;
+  border-radius: 6px;
+  transition: color 160ms ease, background-color 160ms ease;
 }
 
 nav a:hover {
   color: var(--blue);
+  background: var(--background);
 }
 
 .hero {
-  background: var(--background);
-  padding: 85px 25px;
+  background: linear-gradient(135deg, #f4f7fb 0%, #eef5fa 100%);
+  padding: clamp(64px, 9vw, 104px) 50px 16px;
 }
 
 .hero-inner {
-  max-width: 1100px;
+  max-width: 1144px;
   margin: auto;
 }
 
 .hero h1 {
-  font-size: clamp(40px, 6vw, 62px);
+  font-size: clamp(40px, 6vw, 58px);
   color: var(--navy);
-  margin: 0 0 10px;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
 }
 
 .subtitle {
-  font-size: 21px;
+  font-size: clamp(18px, 2.5vw, 21px);
   color: var(--blue);
   font-weight: 600;
+  line-height: 1.45;
+  margin: 0 0 20px;
 }
 
 .hero-description {
   font-size: 18px;
-  max-width: 760px;
+  max-width: 740px;
+  margin: 0 0 14px;
+}
+
+.hero-inner > p:not(.subtitle):not(.hero-description) {
+  max-width: 740px;
+  margin: 0 0 24px;
 }
 
 .button {
@@ -151,75 +161,130 @@ nav a:hover {
   background: var(--blue);
   color: white;
   text-decoration: none;
-  padding: 11px 22px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
   border-radius: 7px;
-  margin: 10px 10px 0 0;
+  margin: 4px 10px 4px 0;
+  font-weight: 600;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.button:hover {
+  background: #105781;
+  transform: translateY(-1px);
 }
 
 .button.secondary {
   background: var(--navy);
 }
 
+.button.secondary:hover {
+  background: #203b5b;
+}
+
 section {
-  max-width: 1150px;
+  max-width: 1200px;
   margin: auto;
-  padding: 65px 25px;
+  padding: 40px 28px;
+}
+
+#about {
+  padding-top: 50px;
 }
 
 section h2 {
   color: var(--navy);
-  font-size: 30px;
-  margin-bottom: 24px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--border);
+  font-size: clamp(26px, 3.2vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin: 0 0 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 56px;
+  height: 3px;
+  background: var(--teal);
+}
+
+section > p {
+  max-width: 78ch;
+  margin: 0 0 18px;
+}
+
+section > p:last-child {
+  margin-bottom: 0;
 }
 
 h3 {
   color: var(--navy);
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+h4 {
+  color: var(--navy);
+  font-size: 16px;
+  margin: 24px 0 8px;
 }
 
 .grid {
   display: grid;
   grid-template-columns:
     repeat(auto-fit, minmax(260px, 1fr));
+  align-items: stretch;
   gap: 20px;
 }
 
 .card {
   border: 1px solid var(--border);
   background: white;
-  border-radius: 10px;
-  padding: 24px;
-  margin-bottom: 18px;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 0;
+  box-shadow: var(--surface-shadow);
 }
 
 .card h3 {
   margin-top: 0;
 }
 
+.card > :last-child {
+  margin-bottom: 0;
+}
+
 .highlight {
   color: var(--teal);
   font-weight: 600;
+  margin: 0 0 4px;
 }
 
 .tag {
   display: inline-block;
   background: #e8f3fa;
   color: #155c87;
-  padding: 4px 12px;
+  padding: 5px 11px;
   border-radius: 20px;
   font-size: 13px;
-  margin: 4px 4px 4px 0;
+  line-height: 1.5;
 }
 
 .status {
   display: inline-block;
   background: #e5f5ec;
   color: #216443;
-  padding: 5px 12px;
+  padding: 5px 11px;
   border-radius: 20px;
   font-size: 13px;
   font-weight: 600;
+  margin-bottom: 14px;
 }
 
 .status.unpublished {
@@ -229,49 +294,105 @@ h3 {
 
 .timeline-item {
   border-left: 3px solid var(--blue);
-  padding-left: 20px;
-  margin-bottom: 30px;
+  padding: 2px 0 2px 22px;
+  margin-bottom: 32px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
 }
 
 .timeline-item h3 {
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .dates {
-  color: #60748a;
+  color: var(--muted);
   font-size: 14px;
+  margin: 0 0 12px;
 }
 
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+}
+
+#education {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#education h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+#contact code {
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 14px;
 }
 
 footer {
   background: var(--navy);
   color: white;
   text-align: center;
-  padding: 25px;
+  padding: 30px 24px;
   font-size: 14px;
+}
+
+footer p {
+  margin: 4px 0;
 }
 
 @media (max-width: 760px) {
   .nav-container {
     flex-direction: column;
     align-items: flex-start;
+    gap: 8px;
+    padding: 12px 22px;
   }
 
   nav {
-    gap: 10px;
+    justify-content: flex-start;
+    gap: 2px 5px;
+  }
+
+  nav a {
+    padding: 6px 7px;
   }
 
   .hero {
-    padding: 55px 22px;
+    padding: 30px 24px 8px;
   }
 
   section {
-    padding: 45px 22px;
+    padding: 24px;
+  }
+
+  #about {
+    padding-top: 20px;
+  }
+
+  #education {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #education h2 {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 21px;
   }
 }
 
@@ -281,482 +402,267 @@ footer {
   }
 }
 
+
+.legacy-note { margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.65; }
 </style>
 </head>
-
 <body>
-
 <a class="skip-link" href="#main">Skip to content</a>
-
 <header>
-  <div class="nav-container">
-
-    <a class="brand" href="#home">Kamal Nath</a>
-
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
-      <a href="#engineering">Engineering</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-  </div>
+<div class="nav-container">
+<a class="brand" href="#home">Kamal Nath</a>
+<nav aria-label="Main navigation">
+<a href="#about">About</a>
+<a href="#research">Research</a>
+<a href="#publications">Publications</a>
+<a href="#experience">Experience</a>
+<a href="#engineering">Engineering</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
 </header>
-
 <main id="main">
-
 <div class="hero" id="home">
-  <div class="hero-inner">
-
-    <h1>Kamal Nath</h1>
-
-    <p class="subtitle">
+<div class="hero-inner">
+<h1>Kamal Nath</h1>
+<p class="subtitle">
       Independent Researcher | Software Engineering Professional
     </p>
-
-    <p class="hero-description">
+<p class="hero-description">
       Exploring the intersection of artificial intelligence,
       machine learning, enterprise architecture,
       and intelligent software systems.
     </p>
-
-    <p>
+<p>
       My research focuses on practical AI applications
       for enterprise IT service management,
       intelligent incident routing,
       prediction uncertainty,
       and knowledge-driven decision support.
     </p>
-
-    <a class="button" href="#research">
+<a class="button" href="#research">
       Explore Research
     </a>
-
-    <a class="button secondary" href="#publications">
+<a class="button secondary" href="#publications">
       Publications
     </a>
-
-  </div>
+<a class="button" download="Kamal_Nath_Master_Resume_v2.docx" href="Kamal_Nath_Master_Resume_v2.docx">Download Résumé (Word)</a></div>
 </div>
-
-
 <!-- ABOUT -->
-
 <section id="about">
-
-  <h2>About Me</h2>
-
-  <p>
-    I am Kamal Nath, an independent researcher and
-    software engineering professional with 18+ years
-    of experience in enterprise software development,
-    architecture, and technology modernization.
-  </p>
-
-  <p>
-    I currently work as a Lead Software Engineer
-    at Northwestern Mutual.
-    My professional background includes
-    enterprise architecture, cloud-native application
-    development, microservices, system integration,
-    and applied artificial intelligence.
-  </p>
-
-  <p>
-    My independent research examines how machine learning,
-    intelligent automation, and historical knowledge
-    retrieval can support operational decision-making
-    and enterprise service-management processes.
-  </p>
-
-  <p>
-    My interests bridge academic research and practical
-    software engineering, with an emphasis on
-    evidence-based evaluation and reliable systems.
-  </p>
-
-</section>
-
-
+<h2>About Me</h2>
+<p>I am Kamal Nath, an independent researcher and Lead Software Engineer with more than 18 years of experience designing, modernizing, and delivering enterprise software platforms across insurance, banking, retail, communications, and other industries.</p><p>My engineering work spans enterprise and solution architecture, Java and Spring Boot services, React and Node.js applications, AWS and GCP, cloud-native modernization, event-driven integration, and data-platform solutions. I also guide technical design, delivery planning, and engineering teams.</p><p>My independent research focuses on applied machine learning for intelligent IT service management, including incident routing, prediction uncertainty, human-in-the-loop decision support, and historical-case knowledge retrieval. My IEEE Access publication evaluates lightweight machine learning for enterprise incident ownership prediction.</p><p>I aim to connect rigorous, evidence-based research with practical, reliable enterprise systems. The research described here represents my independent scholarly work.</p></section>
 <!-- RESEARCH -->
-
 <section id="research">
-
-  <h2>Research Interests</h2>
-
-  <div class="grid">
-
-    <article class="card">
-      <h3>Artificial Intelligence & Machine Learning</h3>
-      <p>
+<h2>Research Interests</h2>
+<div class="grid">
+<article class="card">
+<h3>Artificial Intelligence &amp; Machine Learning</h3>
+<p>
         Applied machine learning, predictive modeling,
         classification, and practical AI systems.
       </p>
-    </article>
-
-    <article class="card">
-      <h3>Intelligent IT Service Management</h3>
-      <p>
+</article>
+<article class="card">
+<h3>Intelligent IT Service Management</h3>
+<p>
         Enterprise incident routing,
         automated assignment, and
         intelligent operational workflows.
       </p>
-    </article>
-
-    <article class="card">
-      <h3>Uncertainty-Aware Decision Support</h3>
-      <p>
+</article>
+<article class="card">
+<h3>Uncertainty-Aware Decision Support</h3>
+<p>
         Prediction uncertainty, model calibration,
         selective review, and human-in-the-loop
         decision support.
       </p>
-    </article>
-
-    <article class="card">
-      <h3>Enterprise Knowledge Retrieval</h3>
-      <p>
+</article>
+<article class="card">
+<h3>Enterprise Knowledge Retrieval</h3>
+<p>
         Historical-case intelligence,
         semantic retrieval, knowledge management,
         and AI-assisted resolution support.
       </p>
-    </article>
-
-  </div>
-
+</article>
+</div>
 </section>
-
-
 <!-- PUBLICATIONS -->
-
 <section id="publications">
-
-  <h2>Publications & Research Manuscripts</h2>
-
-  <article class="card">
-
-  <span class="status">
+<h2>Publications &amp; Research Manuscripts</h2>
+<article class="card">
+<span class="status">
     Published — IEEE Access
   </span>
-
-  <h3>
+<h3>
     Intelligent Incident Routing in Enterprise IT
     Service Management Using Lightweight Machine Learning:
     Operational Evaluation of TF-IDF and Logistic
     Regression-Based Ownership Prediction
   </h3>
-
-  <p>
-    <strong>Author:</strong>
+<p>
+<strong>Author:</strong>
     Kamal Nath
   </p>
-
-  <p>
-    <strong>Journal:</strong>
-    <em>IEEE Access</em>
-  </p>
-
-  <p>
-    <strong>Publisher:</strong>
+<p>
+<strong>Journal:</strong>
+<em>IEEE Access</em>
+</p>
+<p>
+<strong>Publisher:</strong>
     Institute of Electrical and Electronics Engineers
     (IEEE)
   </p>
-
-  <p>
-    <strong>Year:</strong>
+<p>
+<strong>Year:</strong>
     2026
   </p>
-
-  <p>
-    <strong>DOI:</strong>
-    <a
-      href="https://doi.org/10.1109/ACCESS.2026.3768418"
-      target="_blank"
-      rel="noopener noreferrer">
+<p>
+<strong>DOI:</strong>
+<a href="https://doi.org/10.1109/ACCESS.2026.3768418" rel="noopener noreferrer" target="_blank">
       10.1109/ACCESS.2026.3768418
     </a>
-  </p>
-
-  <p>
-    <strong>IEEE Xplore Document ID:</strong>
+</p>
+<p>
+<strong>IEEE Xplore Document ID:</strong>
     11867331
   </p>
-
-  <p>
-    <strong>ISSN:</strong>
+<p>
+<strong>ISSN:</strong>
     2169-3536
     (Print and Online)
   </p>
-
-  <h4>IEEE Citation</h4>
-
-  <p>
+<h4>IEEE Citation</h4>
+<p>
     K. Nath, "Intelligent Incident Routing in Enterprise IT Service Management Using Lightweight Machine Learning: Operational Evaluation of TF-IDF and Logistic Regression-Based Ownership Prediction,"
     <em>IEEE Access</em>,
     2026,
     doi: 10.1109/ACCESS.2026.3768418.
   </p>
-
-  <p>
-    <strong>Research Focus:</strong>
+<p>
+<strong>Research Focus:</strong>
     Applied machine learning for intelligent
     enterprise incident routing and automated
     IT service management.
   </p>
-
-  <p>
-    <a
-      class="button"
-      href="https://ieeexplore.ieee.org/document/11867331"
-      target="_blank"
-      rel="noopener noreferrer">
+<p>
+<a class="button" href="https://ieeexplore.ieee.org/document/11867331" rel="noopener noreferrer" target="_blank">
       View on IEEE Xplore
     </a>
-
-    <a
-      class="button secondary"
-      href="https://doi.org/10.1109/ACCESS.2026.3768418"
-      target="_blank"
-      rel="noopener noreferrer">
+<a class="button secondary" href="https://doi.org/10.1109/ACCESS.2026.3768418" rel="noopener noreferrer" target="_blank">
       DOI
     </a>
-  </p>
-
+</p>
 </article>
-
 </section>
-
-
 <!-- EXPERIENCE -->
-
 <section id="experience">
-
-  <h2>Professional Experience</h2>
-
-  <div class="timeline-item">
-
-    <h3>Lead Software Engineer</h3>
-
-    <p class="highlight">Northwestern Mutual</p>
-
-    <p class="dates">April 2022 – Present</p>
-
-    <p>
+<h2>Professional Experience</h2>
+<div class="timeline-item">
+<h3>Lead Software Engineer</h3>
+<p class="highlight">Northwestern Mutual</p>
+<p class="dates">April 2022 – Present</p>
+<p>
       Software architecture, enterprise application
       engineering, cloud technologies, modernization,
       and AI/ML integration.
     </p>
-
-  </div>
-
-  <div class="timeline-item">
-
-    <h3>Technology Architect</h3>
-
-    <p class="highlight">Oriental Financial Group</p>
-
-    <p class="dates">July 2020 – April 2022</p>
-
-    <p>
+</div>
+<div class="timeline-item">
+<h3>Technology Architect</h3>
+<p class="highlight">Oriental Financial Group</p>
+<p class="dates">July 2020 – April 2022</p>
+<p>
       Enterprise architecture, AWS-based microservices,
       application integration, and customer-service
       technology solutions.
     </p>
-
-  </div>
-
-  <div class="timeline-item">
-
-    <h3>Team Lead / Senior Java Developer</h3>
-
-    <p class="highlight">Kohl's Department Stores</p>
-
-    <p class="dates">March 2017 – July 2020</p>
-
-    <p>
+</div>
+<div class="timeline-item">
+<h3>Team Lead / Senior Java Developer</h3>
+<p class="highlight">Kohl's Department Stores</p>
+<p class="dates">March 2017 – July 2020</p>
+<p>
       Java and Spring Boot development,
       cloud modernization, microservices,
       and enterprise integration.
     </p>
-
-  </div>
-
-</section>
-
-
+</div>
+<!-- EARLIER PROFESSIONAL EXPERIENCE -->
+<!-- END EARLIER PROFESSIONAL EXPERIENCE -->
+<div class="timeline-item"><h3>Earlier Professional Experience (2009–2017)</h3><p class="highlight">InterContinental Hotels Group · Comcast · Marsh · NXP Semiconductors</p><p>Earlier roles included Team Lead, Onsite Team Lead / Senior Developer, Technical Lead, and Application Support Engineer. Work covered Java/J2EE services, enterprise integration, Documentum content management, TIBCO support, cloud and application modernization, and distributed delivery.</p></div></section>
 <!-- ENGINEERING -->
-
 <section id="engineering">
-
-  <h2>Software Engineering & Technical Expertise</h2>
-
-  <div class="grid">
-
-    <article class="card">
-
-      <h3>Programming & Frameworks</h3>
-
-      <div class="skills">
-        <span class="tag">Java</span>
-        <span class="tag">Spring Boot</span>
-        <span class="tag">Python</span>
-        <span class="tag">React</span>
-        <span class="tag">Node.js</span>
-        <span class="tag">JavaScript</span>
-      </div>
-
-    </article>
-
-    <article class="card">
-
-      <h3>Cloud & AI</h3>
-
-      <div class="skills">
-        <span class="tag">AWS</span>
-        <span class="tag">GCP</span>
-        <span class="tag">Amazon Bedrock</span>
-        <span class="tag">Machine Learning</span>
-        <span class="tag">Cloud-Native Systems</span>
-      </div>
-
-    </article>
-
-    <article class="card">
-
-      <h3>Architecture & Integration</h3>
-
-      <div class="skills">
-        <span class="tag">Enterprise Architecture</span>
-        <span class="tag">Microservices</span>
-        <span class="tag">REST APIs</span>
-        <span class="tag">Kafka</span>
-        <span class="tag">Event-Driven Architecture</span>
-      </div>
-
-    </article>
-
-    <article class="card">
-
-      <h3>Platforms & Engineering</h3>
-
-      <div class="skills">
-        <span class="tag">Kubernetes</span>
-        <span class="tag">OpenShift</span>
-        <span class="tag">CI/CD</span>
-        <span class="tag">GitHub, Gitlab</span>
-        <span class="tag">System Integration</span>
-      </div>
-
-    </article>
-
-  </div>
-
-</section>
-
-
+<h2>Software Engineering &amp; Technical Expertise</h2>
+<div class="grid">
+<article class="card"><h3>Programming &amp; Frameworks</h3><div class="skills"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring MVC</span><span class="tag">Python</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">JavaScript</span><span class="tag">Hibernate / JPA</span><span class="tag">Apache Camel</span><span class="tag">HTML / CSS</span></div></article><article class="card"><h3>Cloud, Data &amp; AI</h3><div class="skills"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Amazon Bedrock</span><span class="tag">Bedrock Knowledge Bases</span><span class="tag">AWS Lambda</span><span class="tag">API Gateway</span><span class="tag">Lake Formation</span><span class="tag">Amazon Connect / Lex</span><span class="tag">DynamoDB</span><span class="tag">Aurora / MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Machine Learning</span></div></article><article class="card"><h3>Architecture &amp; Integration</h3><div class="skills"><span class="tag">Enterprise Architecture</span><span class="tag">Microservices</span><span class="tag">REST / SOAP APIs</span><span class="tag">Kafka</span><span class="tag">Event-Driven Systems</span><span class="tag">JMS / IBM MQ</span><span class="tag">Oracle</span><span class="tag">MongoDB</span><span class="tag">Documentum DFC / DFS</span></div></article><article class="card"><h3>Platforms &amp; Engineering</h3><div class="skills"><span class="tag">Kubernetes</span><span class="tag">OpenShift</span><span class="tag">CI/CD</span><span class="tag">Jenkins</span><span class="tag">Git / GitHub</span><span class="tag">SonarQube</span><span class="tag">JUnit</span><span class="tag">JMeter</span><span class="tag">ServiceNow Integration</span></div></article></div>
+<p class="legacy-note">Additional earlier technologies: AngularJS, JSP / Servlets, EJB, Apache CXF, jQuery, Bootstrap, JAX-WS, MTOM, TIBCO BusinessWorks / Hawk, Amazon Cognito / SQS / SES, SOAPUI, LoadRunner, PMD, Cobertura, CodeCommit, SVN, ClearCase, IBM WebSphere, WebLogic, and Tomcat.</p></section>
 <!-- EDUCATION -->
-
 <section id="education">
-
-  <h2>Education & Certification</h2>
-
-  <article class="card">
-
-    <h3>Bachelor of Engineering</h3>
-
-    <p>
-      Computer Science & Engineering
+<h2>Education &amp; Certification</h2>
+<article class="card">
+<h3>Bachelor of Engineering</h3>
+<p>
+      Computer Science &amp; Engineering
     </p>
-
-    <p>
-      Assam Engineering College<br>
+<p>
+      Assam Engineering College<br/>
       Gauhati University, India
     </p>
-
-    <p>2008</p>
-
-  </article>
-
-  <article class="card">
-
-    <h3>Professional Certification</h3>
-
-    <p>TOGAF Enterprise Architecture Practitioner</p>
-
-  </article>
-
+<p>2008</p>
+</article>
+<article class="card">
+<h3>Professional Certification</h3>
+<p>TOGAF Enterprise Architecture Practitioner</p>
+</article>
 </section>
-
-
 <!-- CONTACT -->
-
 <section id="contact">
-
-  <h2>Contact & Scholarly Profiles</h2>
-
-  <p>
+<h2>Contact &amp; Scholarly Profiles</h2>
+<p>
     I welcome professional and research-related
     inquiries in artificial intelligence,
     machine learning, software engineering,
     and enterprise systems.
   </p>
-
-  <div class="card">
-
-    <p>
-      <strong>Professional Email:</strong><br>
-      <code>kamal4u22@gamail.com</code>
-    </p>
-
-    <p>
-      <strong>LinkedIn:</strong><br>
-      <code>https://www.linkedin.com/in/kamalnath-ieee</code>
-    </p>
-
-    <p>
-      <strong>GitHub:</strong><br>
-      <code>[YOUR_GITHUB_PROFILE_URL]</code>
-    </p>
-
-    <p>
-      <strong>Google Scholar:</strong><br>
-      <code>https://scholar.google.com/citations?user=grMo7zMAAAAJ</code>
-    </p>
-
-    <p>
-      <strong>ORCID:</strong><br>
-      <code>https://orcid.org/my-orcid?orcid=0009-0005-8782-5586</code>
-    </p>
-
-  </div>
-
+<div class="card"><p>Professional Resume: <a download="Kamal_Nath_Professional_Resume" href="Kamal_Nath_Professional_Resume.pdf">Download Resume (.pdf)</a></p>
+<p>
+<strong>Professional Email:</strong><br/>
+<code>kamal4u22@gmail.com</code>
+</p>
+<p>
+<strong>LinkedIn:</strong><br/>
+<a href="https://www.linkedin.com/in/kamalnath-ieee" rel="noopener noreferrer" target="_blank">https://www.linkedin.com/in/kamalnath-ieee</a>
+</p>
+<p>
+<strong>Google Scholar:</strong><br/>
+<a href="https://scholar.google.com/citations?user=grMo7zMAAAAJ" rel="noopener noreferrer" target="_blank">https://scholar.google.com/citations?user=grMo7zMAAAAJ</a>
+</p>
+<p>
+<strong>ORCID:</strong><br/>
+<a href="https://orcid.org/0009-0005-8782-5586" rel="noopener noreferrer" target="_blank">https://orcid.org/0009-0005-8782-5586</a>
+</p>
+</div>
 </section>
-
 </main>
-
 <footer>
-
-  <p>
+<p>
     © <span id="year">2026</span> Kamal Nath
   </p>
-
-  <p>
+<p>
     Independent Researcher |
     Software Engineering Professional
   </p>
-
-  <p>
+<p>
     Personal research and professional website.
   </p>
-
 </footer>
-
 <script>
 document.getElementById("year").textContent =
   new Date().getFullYear();
 </script>
-
 </body>
 </html>
